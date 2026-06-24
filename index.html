@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Date Day ♥</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset & Base ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --burgundy:   #6B1A2A;
+      --burgundy-dk:#4A0F1C;
+      --burgundy-lt:#9B3A4A;
+      --pink:       #F2C4CE;
+      --pink-lt:    #FDE8EE;
+      --gold:       #C9A84C;
+      --gold-lt:    #E8C97A;
+      --cream:      #FDF6F0;
+      --text:       #3A1020;
+      --text-muted: #7A4A54;
+    }
+
+    html, body {
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background: var(--cream);
+      background-image:
+        radial-gradient(ellipse at 20% 10%, rgba(242,196,206,0.45) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 90%, rgba(201,168,76,0.18) 0%, transparent 50%),
+        radial-gradient(ellipse at 60% 40%, rgba(107,26,42,0.06) 0%, transparent 60%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--text);
+    }
+
+    /* ─── App Shell ─────────────────────────────────────────────────── */
+    #app {
+      width: 100%;
+      max-width: 560px;
+      padding: 16px;
+      position: relative;
+    }
+
+    /* ─── Card ──────────────────────────────────────────────────────── */
+    .card {
+      background: rgba(255,255,255,0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(201,168,76,0.30);
+      border-radius: 24px;
+      padding: clamp(32px, 6vw, 56px) clamp(24px, 6vw, 52px);
+      box-shadow:
+        0 4px 24px rgba(107,26,42,0.10),
+        0 1px 4px rgba(107,26,42,0.06),
+        inset 0 1px 0 rgba(255,255,255,0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--burgundy), var(--gold), var(--burgundy));
+    }
+
+    /* ─── Screen System ──────────────────────────────────────────────── */
+    .screen {
+      display: none;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s cubic-bezier(.4,0,.2,1), transform 0.55s cubic-bezier(.4,0,.2,1);
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .screen.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .screen.exit {
+      opacity: 0;
+      transform: translateY(-18px);
+    }
+
+    /* ─── Typography ─────────────────────────────────────────────────── */
+    .script-headline {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.4rem, 8vw, 3.4rem);
+      color: var(--burgundy);
+      text-align: center;
+      line-height: 1.2;
+      margin-bottom: 6px;
+      text-shadow: 0 1px 3px rgba(107,26,42,0.12);
+    }
+
+    .serif-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.2rem, 3.5vw, 1.55rem);
+      font-weight: 600;
+      color: var(--burgundy);
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .serif-title.italic {
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .serif-body {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1rem, 2.5vw, 1.15rem);
+      font-weight: 400;
+      text-align: center;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .label-text {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+    }
+
+    /* ─── Divider ────────────────────────────────────────────────────── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201,168,76,0.5), transparent);
+    }
+    .divider span {
+      color: var(--gold);
+      font-size: 1rem;
+    }
+
+    /* ─── Primary Button ─────────────────────────────────────────────── */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--burgundy), var(--burgundy-lt));
+      color: #fff;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      border: none;
+      border-radius: 50px;
+      padding: 14px 36px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(107,26,42,0.28), 0 1px 4px rgba(107,26,42,0.15);
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+    }
+
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+      border-radius: inherit;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(107,26,42,0.36), 0 2px 6px rgba(107,26,42,0.18);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    /* ─── Ghost Button ───────────────────────────────────────────────── */
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      color: var(--burgundy);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      border: 1.5px solid rgba(107,26,42,0.35);
+      border-radius: 50px;
+      padding: 14px 36px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(107,26,42,0.06);
+    }
+
+    /* ─── Danger (No) Button ─────────────────────────────────────────── */
+    .btn-no {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(240,240,240,0.7);
+      color: #aaa;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      border: 1.5px solid #ddd;
+      border-radius: 50px;
+      padding: 14px 36px;
+      cursor: default;
+      pointer-events: none;
+      user-select: none;
+      position: fixed;
+      transition: opacity 0.2s ease;
+      z-index: 999;
+    }
+
+    /* ─── Yes/No Row ─────────────────────────────────────────────────── */
+    .yesno-row {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* ─── Activity Grid ──────────────────────────────────────────────── */
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 6px 0;
+    }
+
+    .activity-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 20px 12px;
+      background: rgba(253,246,240,0.8);
+      border: 1.5px solid rgba(201,168,76,0.25);
+      border-radius: 18px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      text-align: center;
+    }
+
+    .activity-card:hover {
+      border-color: var(--gold);
+      background: rgba(242,196,206,0.25);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(107,26,42,0.12);
+    }
+
+    .activity-card.selected {
+      border-color: var(--burgundy);
+      background: rgba(107,26,42,0.07);
+      box-shadow: 0 4px 16px rgba(107,26,42,0.15);
+    }
+
+    .activity-card .icon {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    /* ─── Cuisine Grid ───────────────────────────────────────────────── */
+    .cuisine-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 4px 0;
+    }
+
+    .cuisine-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 16px;
+      background: rgba(253,246,240,0.8);
+      border: 1.5px solid rgba(201,168,76,0.25);
+      border-radius: 14px;
+      cursor: pointer;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      transition: all 0.25s ease;
+    }
+
+    .cuisine-btn:hover {
+      border-color: var(--gold);
+      background: rgba(242,196,206,0.25);
+      transform: translateY(-2px);
+    }
+
+    .cuisine-btn.selected {
+      border-color: var(--burgundy);
+      background: rgba(107,26,42,0.08);
+      color: var(--burgundy);
+    }
+
+    /* ─── Input Field ────────────────────────────────────────────────── */
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .elegant-input {
+      width: 100%;
+      padding: 14px 18px;
+      background: rgba(253,246,240,0.85);
+      border: 1.5px solid rgba(201,168,76,0.35);
+      border-radius: 14px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.05rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .elegant-input:focus {
+      border-color: var(--burgundy);
+      box-shadow: 0 0 0 3px rgba(107,26,42,0.10);
+    }
+
+    .elegant-input::placeholder {
+      color: rgba(107,26,42,0.35);
+      font-style: italic;
+    }
+
+    /* ─── Select ─────────────────────────────────────────────────────── */
+    .elegant-select {
+      width: 100%;
+      padding: 14px 18px;
+      background: rgba(253,246,240,0.85);
+      border: 1.5px solid rgba(201,168,76,0.35);
+      border-radius: 14px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.05rem;
+      color: var(--text);
+      outline: none;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%236B1A2A' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      padding-right: 44px;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .elegant-select:focus {
+      border-color: var(--burgundy);
+      box-shadow: 0 0 0 3px rgba(107,26,42,0.10);
+    }
+
+    /* ─── Sub-panel ──────────────────────────────────────────────────── */
+    .sub-panel {
+      display: none;
+      animation: fadeSlideIn 0.35s ease forwards;
+      margin-top: 4px;
+    }
+
+    .sub-panel.open {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── Summary Card ───────────────────────────────────────────────── */
+    .summary-inner {
+      background: linear-gradient(135deg, rgba(107,26,42,0.06), rgba(201,168,76,0.10));
+      border: 1px solid rgba(201,168,76,0.35);
+      border-radius: 18px;
+      padding: 24px 28px;
+      margin: 8px 0 24px;
+    }
+
+    .summary-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(201,168,76,0.18);
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+    }
+
+    .summary-key {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      min-width: 80px;
+      flex-shrink: 0;
+    }
+
+    .summary-val {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--text);
+    }
+
+    /* ─── Celebrate Button ───────────────────────────────────────────── */
+    .btn-confirm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--gold), #b8932c);
+      color: #fff;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      border: none;
+      border-radius: 50px;
+      padding: 16px 40px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(201,168,76,0.40);
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .btn-confirm::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.18), transparent);
+    }
+
+    .btn-confirm:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(201,168,76,0.50);
+    }
+
+    /* ─── Celebration Overlay ────────────────────────────────────────── */
+    #celebrate-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(107,26,42,0.82);
+      backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+
+    #celebrate-overlay.show {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .celebrate-text {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3rem, 12vw, 5.5rem);
+      color: #fff;
+      text-align: center;
+      text-shadow: 0 2px 20px rgba(201,168,76,0.6);
+      animation: popIn 0.6s cubic-bezier(.34,1.56,.64,1) forwards;
+      margin-bottom: 8px;
+    }
+
+    .celebrate-sub {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1rem, 3.5vw, 1.3rem);
+      color: rgba(255,255,255,0.82);
+      text-align: center;
+      font-style: italic;
+      letter-spacing: 0.05em;
+      animation: popIn 0.6s 0.2s cubic-bezier(.34,1.56,.64,1) both;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.6); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    /* ─── Floating Hearts ────────────────────────────────────────────── */
+    .floating-heart {
+      position: fixed;
+      pointer-events: none;
+      font-size: 1.6rem;
+      z-index: 10000;
+      animation: floatHeart var(--dur, 3s) ease-out forwards;
+      opacity: 1;
+      will-change: transform, opacity;
+    }
+
+    @keyframes floatHeart {
+      0%   { transform: translateY(0) rotate(var(--rot0, 0deg)) scale(var(--sc, 1)); opacity: 1; }
+      70%  { opacity: 0.9; }
+      100% { transform: translateY(-90vh) rotate(var(--rot1, 30deg)) scale(calc(var(--sc, 1) * 0.6)); opacity: 0; }
+    }
+
+    /* ─── Spacing Utilities ──────────────────────────────────────────── */
+    .mt-4  { margin-top: 4px; }
+    .mt-8  { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
+    .mt-16 { margin-top: 16px; }
+    .mt-20 { margin-top: 20px; }
+    .mt-24 { margin-top: 24px; }
+    .mt-28 { margin-top: 28px; }
+    .mb-8  { margin-bottom: 8px; }
+    .mb-12 { margin-bottom: 12px; }
+    .center { text-align: center; }
+
+    /* ─── Responsive ─────────────────────────────────────────────────── */
+    @media (max-width: 420px) {
+      .activity-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .activity-card { padding: 16px 8px; font-size: 0.82rem; }
+      .activity-card .icon { font-size: 1.6rem; }
+      .cuisine-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 340px) {
+      .activity-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ─── Petal Accent ───────────────────────────────────────────────── */
+    .petal-accent {
+      font-size: 1.1rem;
+      color: var(--gold);
+      display: block;
+      text-align: center;
+      letter-spacing: 0.5em;
+      margin: 4px 0;
+      opacity: 0.7;
+    }
+
+    /* ─── Progress Dots ──────────────────────────────────────────────── */
+    .progress-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: rgba(107,26,42,0.18);
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .dot.active {
+      background: var(--burgundy);
+      transform: scale(1.25);
+    }
+
+    .dot.done {
+      background: var(--gold);
+    }
+  </style>
+</head>
+<body>
+
+<div id="app">
+  <div class="card">
+
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <!-- SCREEN 1 — The Question                                       -->
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <div class="screen" id="screen-1">
+      <div class="progress-dots">
+        <div class="dot active" id="dot-1"></div>
+        <div class="dot" id="dot-2"></div>
+        <div class="dot" id="dot-3"></div>
+        <div class="dot" id="dot-4"></div>
+      </div>
+
+      <div class="script-headline">My Dearest,</div>
+      <span class="petal-accent">✦ ✦ ✦</span>
+      <p class="serif-title italic mt-8">Would you like to go on a date with me today?</p>
+
+      <div class="divider"><span>♥</span></div>
+
+      <p class="serif-body mb-12">I've been waiting for the perfect moment to ask…</p>
+
+      <div class="yesno-row mt-20">
+        <button class="btn-primary" id="btn-yes" onclick="goToScreen(2)">
+          Yes ♥
+        </button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <!-- SCREEN 2 — Activity                                           -->
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <div class="screen" id="screen-2">
+      <div class="progress-dots">
+        <div class="dot done" id="dot-1b"></div>
+        <div class="dot active" id="dot-2b"></div>
+        <div class="dot" id="dot-3b"></div>
+        <div class="dot" id="dot-4b"></div>
+      </div>
+
+      <div class="script-headline">Wonderful!</div>
+      <span class="petal-accent">✦ ✦ ✦</span>
+      <p class="serif-title italic mt-8">What would you like to do?</p>
+
+      <div class="divider"><span>♥</span></div>
+
+      <div class="activity-grid mt-4">
+        <div class="activity-card" id="act-cinema" onclick="selectActivity('cinema')">
+          <span class="icon">🎬</span>
+          Cinema
+        </div>
+        <div class="activity-card" id="act-restaurant" onclick="selectActivity('restaurant')">
+          <span class="icon">🍽️</span>
+          Restaurant
+        </div>
+        <div class="activity-card" id="act-cafe" onclick="selectActivity('cafe')">
+          <span class="icon">☕</span>
+          Café
+        </div>
+      </div>
+
+      <!-- Sub-panel: Cinema -->
+      <div class="sub-panel mt-16" id="panel-cinema">
+        <div class="input-group">
+          <label class="label-text" for="input-movie">Movie Name</label>
+          <input type="text" class="elegant-input" id="input-movie" placeholder="e.g. La La Land…" autocomplete="off" />
+        </div>
+      </div>
+
+      <!-- Sub-panel: Restaurant -->
+      <div class="sub-panel mt-16" id="panel-restaurant">
+        <div class="label-text mb-8">Choose a Cuisine</div>
+        <div class="cuisine-grid mt-8">
+          <button class="cuisine-btn" id="cuisine-grill" onclick="selectCuisine('Grill')">🥩 Grill</button>
+          <button class="cuisine-btn" id="cuisine-sushi" onclick="selectCuisine('Sushi')">🍣 Sushi</button>
+          <button class="cuisine-btn" id="cuisine-pizza" onclick="selectCuisine('Pizza')">🍕 Pizza</button>
+          <button class="cuisine-btn" id="cuisine-burger" onclick="selectCuisine('Burger')">🍔 Burger</button>
+        </div>
+      </div>
+
+      <!-- Sub-panel: Café -->
+      <div class="sub-panel mt-16" id="panel-cafe">
+        <div class="input-group">
+          <label class="label-text" for="input-cafe">Café Name</label>
+          <input type="text" class="elegant-input" id="input-cafe" placeholder="e.g. The Garden Café…" autocomplete="off" />
+        </div>
+      </div>
+
+      <div class="center mt-24" id="btn-next-wrap" style="display:none;">
+        <button class="btn-primary" onclick="goToScreen(3)">Next &rarr;</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <!-- SCREEN 3 — Time                                               -->
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <div class="screen" id="screen-3">
+      <div class="progress-dots">
+        <div class="dot done"></div>
+        <div class="dot done"></div>
+        <div class="dot active"></div>
+        <div class="dot"></div>
+      </div>
+
+      <div class="script-headline">Perfect Choice!</div>
+      <span class="petal-accent">✦ ✦ ✦</span>
+      <p class="serif-title italic mt-8">What time shall we meet?</p>
+
+      <div class="divider"><span>♥</span></div>
+
+      <div class="input-group mt-16">
+        <label class="label-text" for="select-time">Time</label>
+        <select class="elegant-select" id="select-time">
+          <option value="" disabled selected>Select a time…</option>
+        </select>
+      </div>
+
+      <div class="center mt-24">
+        <button class="btn-primary" onclick="goToScreen(4)">See Our Plan &rarr;</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <!-- SCREEN 4 — Summary                                            -->
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <div class="screen" id="screen-4">
+      <div class="progress-dots">
+        <div class="dot done"></div>
+        <div class="dot done"></div>
+        <div class="dot done"></div>
+        <div class="dot active"></div>
+      </div>
+
+      <div class="script-headline">Our Date Plan</div>
+      <span class="petal-accent">✦ ✦ ✦</span>
+      <p class="serif-title italic mt-8">Here's our beautiful day together</p>
+
+      <div class="divider"><span>♥</span></div>
+
+      <div class="summary-inner mt-8">
+        <div class="summary-row">
+          <span class="summary-key">Activity</span>
+          <span class="summary-val" id="sum-activity">—</span>
+        </div>
+        <div class="summary-row" id="sum-detail-row">
+          <span class="summary-key" id="sum-detail-key">Detail</span>
+          <span class="summary-val" id="sum-detail">—</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-key">Time</span>
+          <span class="summary-val" id="sum-time">—</span>
+        </div>
+      </div>
+
+      <button class="btn-confirm" onclick="confirmDate()">
+        ♥ Confirm Our Date
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- Celebration Overlay                                               -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<div id="celebrate-overlay" onclick="closeCelebration()">
+  <div class="celebrate-text" id="cel-main">It's a Date!</div>
+  <div class="celebrate-sub" id="cel-sub">I can't wait to spend the day with you ♥</div>
+</div>
+
+<!-- "No" button — fixed, evades cursor -->
+<button class="btn-no" id="btn-no" tabindex="-1" aria-hidden="true">
+  No
+</button>
+
+<script>
+  /* ──────────────────────────────────────────────────────────────────
+     STATE
+  ────────────────────────────────────────────────────────────────── */
+  var state = {
+    activity: null,   // 'cinema' | 'restaurant' | 'cafe'
+    detail: null,     // movie name | cuisine | cafe name
+    time: null
+  };
+
+  var currentScreen = 0;
+
+  /* ──────────────────────────────────────────────────────────────────
+     SCREEN TRANSITIONS
+  ────────────────────────────────────────────────────────────────── */
+  function showScreen(n) {
+    var screens = document.querySelectorAll('.screen');
+    screens.forEach(function(s) {
+      if (s.classList.contains('active') && s !== document.getElementById('screen-' + n)) {
+        s.classList.add('exit');
+        setTimeout(function() {
+          s.classList.remove('active', 'visible', 'exit');
+        }, 400);
+      }
+    });
+    var target = document.getElementById('screen-' + n);
+    if (!target) return;
+    setTimeout(function() {
+      target.classList.add('active');
+      requestAnimationFrame(function() {
+        requestAnimationFrame(function() {
+          target.classList.add('visible');
+        });
+      });
+    }, 200);
+    currentScreen = n;
+  }
+
+  function goToScreen(n) {
+    if (n === 3 && !validateScreen2()) return;
+    if (n === 4 && !validateScreen3()) return;
+    if (n === 4) buildSummary();
+    if (n === 3) positionNoButton();   // keep No button away after screen 1
+    showScreen(n);
+  }
+
+  /* ──────────────────────────────────────────────────────────────────
+     VALIDATION
+  ────────────────────────────────────────────────────────────────── */
+  function validateScreen2() {
+    if (!state.activity) {
+      shake(document.querySelector('.activity-grid'));
+      return false;
+    }
+    if (state.activity === 'cinema') {
+      var v = document.getElementById('input-movie').value.trim();
+      if (!v) { shake(document.getElementById('input-movie')); return false; }
+      state.detail = v;
+    } else if (state.activity === 'cafe') {
+      var v2 = document.getElementById('input-cafe').value.trim();
+      if (!v2) { shake(document.getElementById('input-cafe')); return false; }
+      state.detail = v2;
+    }
+    return true;
+  }
+
+  function validateScreen3() {
+    var sel = document.getElementById('select-time');
+    if (!sel.value) { shake(sel); return false; }
+    state.time = sel.value;
+    return true;
+  }
+
+  function shake(el) {
+    el.style.animation = 'none';
+    el.style.outline = '2px solid rgba(180,30,50,0.7)';
+    setTimeout(function() { el.style.outline = ''; }, 900);
+  }
+
+  /* ──────────────────────────────────────────────────────────────────
+     ACTIVITY SELECTION
+  ────────────────────────────────────────────────────────────────── */
+  function selectActivity(act) {
+    state.activity = act;
+    state.detail = null;
+
+    // Deselect all cards
+    ['cinema','restaurant','cafe'].forEach(function(a) {
+      var el = document.getElementById('act-' + a);
+      if (el) el.classList.remove('selected');
+      var panel = document.getElementById('panel-' + a);
+      if (panel) panel.classList.remove('open');
+    });
+
+    // Select chosen card
+    document.getElementById('act-' + act).classList.add('selected');
+    document.getElementById('panel-' + act).classList.add('open');
+
+    // Show Next button
+    document.getElementById('btn-next-wrap').style.display = 'block';
+  }
+
+  function selectCuisine(c) {
+    state.detail = c;
+    ['grill','sushi','pizza','burger'].forEach(function(id) {
+      document.getElementById('cuisine-' + id).classList.remove('selected');
+    });
+    document.getElementById('cuisine-' + c.toLowerCase()).classList.add('selected');
+  }
+
+  /* ──────────────────────────────────────────────────────────────────
+     TIME SELECT — POPULATE
+  ────────────────────────────────────────────────────────────────── */
+  (function populateTimes() {
+    var sel = document.getElementById('select-time');
+    var hours = [12,1,2,3,4,5,6,7,8,9,10];
+    hours.forEach(function(h) {
+      [0,30].forEach(function(m) {
+        var period = h < 12 || (h === 12 && m === 0) ? 'PM' : 'PM';
+        var display = h + ':' + (m === 0 ? '00' : '30') + ' ' + period;
+        var opt = document.createElement('option');
+        opt.value = display;
+        opt.textContent = display;
+        sel.appendChild(opt);
+      });
+    });
+  })();
+
+  /* ──────────────────────────────────────────────────────────────────
+     SUMMARY BUILD
+  ────────────────────────────────────────────────────────────────── */
+  var activityLabels = { cinema: 'Cinema 🎬', restaurant: 'Restaurant 🍽️', cafe: 'Café ☕' };
+  var detailKeys     = { cinema: 'Movie',     restaurant: 'Cuisine',       cafe: 'Café'   };
+
+  function buildSummary() {
+    document.getElementById('sum-activity').textContent = activityLabels[state.activity] || '—';
+
+    var detailRow = document.getElementById('sum-detail-row');
+    if (state.detail) {
+      document.getElementById('sum-detail-key').textContent = detailKeys[state.activity];
+      document.getElementById('sum-detail').textContent = state.detail;
+      detailRow.style.display = 'flex';
+    } else {
+      detailRow.style.display = 'none';
+    }
+
+    var timeSel = document.getElementById('select-time');
+    document.getElementById('sum-time').textContent = timeSel.value || '—';
+  }
+
+  /* ──────────────────────────────────────────────────────────────────
+     CELEBRATION
+  ────────────────────────────────────────────────────────────────── */
+  var heartSymbols = ['♥','❤','💕','💖','💗','💓','🌹','✨'];
+  var heartInterval = null;
+
+  function confirmDate() {
+    var overlay = document.getElementById('celebrate-overlay');
+    overlay.classList.add('show');
+    spawnHearts();
+    heartInterval = setInterval(spawnHearts, 900);
+  }
+
+  function spawnHearts() {
+    for (var i = 0; i < 8; i++) {
+      (function() {
+        var el = document.createElement('span');
+        el.classList.add('floating-heart');
+        el.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+        var left = Math.random() * 96 + 2;
+        var dur  = (Math.random() * 2 + 2.2).toFixed(2);
+        var sc   = (Math.random() * 0.7 + 0.7).toFixed(2);
+        var rot0 = (Math.random() * 40 - 20).toFixed(1) + 'deg';
+        var rot1 = (Math.random() * 80 - 40).toFixed(1) + 'deg';
+        el.style.cssText = [
+          'left:' + left + 'vw',
+          'bottom:-40px',
+          '--dur:' + dur + 's',
+          '--sc:' + sc,
+          '--rot0:' + rot0,
+          '--rot1:' + rot1
+        ].join(';');
+        document.body.appendChild(el);
+        setTimeout(function() { if (el.parentNode) el.parentNode.removeChild(el); }, dur * 1000 + 200);
+      })();
+    }
+  }
+
+  function closeCelebration() {
+    var overlay = document.getElementById('celebrate-overlay');
+    overlay.classList.remove('show');
+    if (heartInterval) { clearInterval(heartInterval); heartInterval = null; }
+    document.querySelectorAll('.floating-heart').forEach(function(h) { h.remove(); });
+  }
+
+  /* ──────────────────────────────────────────────────────────────────
+     "NO" BUTTON — EVASION
+  ────────────────────────────────────────────────────────────────── */
+  var noBtn = document.getElementById('btn-no');
+  var noVisible = false;
+  var noHideTimer = null;
+
+  function positionNoButton() {
+    if (!noVisible) {
+      // Place it initially near the Yes button area
+      moveNoRandom();
+      noBtn.style.opacity = '1';
+      noVisible = true;
+    }
+  }
+
+  function moveNoRandom() {
+    var margin = 80;
+    var bw = noBtn.offsetWidth  || 130;
+    var bh = noBtn.offsetHeight || 50;
+    var maxX = window.innerWidth  - bw - margin;
+    var maxY = window.innerHeight - bh - margin;
+    var x = Math.random() * (maxX - margin) + margin;
+    var y = Math.random() * (maxY - margin) + margin;
+
+    // Avoid center area where Yes button is
+    var cx = window.innerWidth / 2;
+    var cy = window.innerHeight / 2;
+    if (Math.abs(x - cx) < 180 && Math.abs(y - cy) < 180) {
+      x = x < cx ? Math.max(margin, cx - 220) : Math.min(maxX, cx + 220);
+    }
+
+    noBtn.style.left = x + 'px';
+    noBtn.style.top  = y + 'px';
+  }
+
+  // Evade on mousemove near the button
+  noBtn.addEventListener('mousemove', function(e) {
+    evadeNo();
+  });
+
+  noBtn.addEventListener('mouseenter', function(e) {
+    evadeNo();
+  });
+
+  function evadeNo() {
+    // Briefly hide, then reappear somewhere else
+    noBtn.style.opacity = '0';
+    if (noHideTimer) clearTimeout(noHideTimer);
+    noHideTimer = setTimeout(function() {
+      moveNoRandom();
+      noBtn.style.opacity = '0.75';
+    }, Math.random() * 300 + 150);
+  }
+
+  // Also move on touch (mobile)
+  noBtn.addEventListener('touchstart', function(e) {
+    e.preventDefault();
+    evadeNo();
+  }, { passive: false });
+
+  // Periodically drift around to tease
+  setInterval(function() {
+    if (noVisible && currentScreen === 1) {
+      evadeNo();
+    }
+  }, 4000);
+
+  // Show No button when screen 1 is active, hide on other screens
+  var _origGoToScreen = goToScreen;
+  goToScreen = function(n) {
+    if (n > 1 && noVisible) {
+      noBtn.style.opacity = '0';
+      setTimeout(function() {
+        noBtn.style.display = 'none';
+      }, 300);
+    }
+    _origGoToScreen(n);
+  };
+
+  /* ──────────────────────────────────────────────────────────────────
+     INIT — Show Screen 1
+  ────────────────────────────────────────────────────────────────── */
+  window.addEventListener('DOMContentLoaded', function() {
+    var s1 = document.getElementById('screen-1');
+    s1.classList.add('active');
+    requestAnimationFrame(function() {
+      requestAnimationFrame(function() {
+        s1.classList.add('visible');
+        // Place "No" button visibly near Yes
+        setTimeout(function() {
+          var yesBtn = document.getElementById('btn-yes');
+          var rect = yesBtn.getBoundingClientRect();
+          noBtn.style.left = (rect.right + 20) + 'px';
+          noBtn.style.top  = rect.top + 'px';
+          noBtn.style.opacity = '0.85';
+          noVisible = true;
+        }, 700);
+      });
+    });
+  });
+</script>
+</body>
+</html>
